@@ -39,6 +39,15 @@
       .replace(/"/g, '&quot;');
   }
 
+  function autoResize(el) {
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = el.scrollHeight + 'px';
+  }
+  function autoResizeAll() {
+    document.querySelectorAll('#editor-view textarea.auto-grow').forEach(autoResize);
+  }
+
   function loadPrefs() {
     try {
       const p = JSON.parse(localStorage.getItem(STORAGE_KEY_PREFS) || '{}');
@@ -350,8 +359,8 @@
     $('drawer-footer').hidden = false;
     $('btn-editor-toggle').classList.add('active');
     $('editor-sync-status').textContent = state.auth.demo
-      ? 'Локал синаб кўриш режими (GitHub га сақланмайди)'
-      : 'GitHub билан уланган';
+      ? '· Локал режим'
+      : '· GitHub уланган';
     renderEditorForm();
     renderTOC();
   }
@@ -379,6 +388,7 @@
     $('ed-body').value = ch.body || '';
     $('ed-draft').checked = ch.status === 'draft';
     renderEditorSources(ch);
+    requestAnimationFrame(autoResizeAll);
   }
 
   function renderEditorSources(ch) {
@@ -395,7 +405,7 @@
           <button type="button" class="mini-btn" data-del-src="${i}">Ўчириш</button>
         </div>
         <div class="form-group" style="margin-bottom:8px;">
-          <textarea rows="2" data-src-text="${i}" placeholder="Изоҳ ёки манба матни...">${escapeHtml(src.text || '')}</textarea>
+          <textarea class="auto-grow" rows="2" data-src-text="${i}" placeholder="Изоҳ ёки манба матни...">${escapeHtml(src.text || '')}</textarea>
         </div>
         <div class="form-group" style="margin-bottom:0;">
           <input type="url" data-src-url="${i}" value="${escapeHtml(src.url || '')}" placeholder="Ҳавола URL (ихтиёрий)">
@@ -407,6 +417,7 @@
       el.addEventListener('input', () => {
         const i = Number(el.getAttribute('data-src-text'));
         ch.sources[i].text = el.value;
+        autoResize(el);
       });
     });
     box.querySelectorAll('[data-src-url]').forEach((el) => {
@@ -614,7 +625,8 @@
     $('btn-exit-editor').addEventListener('click', exitEditorMode);
     $('btn-save-local').addEventListener('click', saveLocalDraft);
     $('btn-save-github').addEventListener('click', saveToGitHub);
-    $('btn-export-json').addEventListener('click', exportJson);
+    $('ed-body').addEventListener('input', (e) => autoResize(e.target));
+    $('ed-short').addEventListener('input', (e) => autoResize(e.target));
 
     $('btn-add-chapter').addEventListener('click', () => {
       syncFormToCurrentChapter();
