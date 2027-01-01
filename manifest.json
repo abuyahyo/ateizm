@@ -1,0 +1,17 @@
+{
+  "name": "Ҳақиқатни излаб — Китоб",
+  "short_name": "Ҳақиқатни излаб",
+  "description": "Атеизм ва агностицизм шубҳаларига мантиқий ва илмий раддиялар.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4efe6",
+  "theme_color": "#1f4d3f",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
