@@ -1,4 +1,4 @@
-# Ҳақиқатни излаб — Китоб ва Муаллиф муҳаррири (PWA)
+# Атеизм ва Муаллиф муҳаррири (PWA)
 
 Repository: `https://github.com/abuyahyo/ateizm`
 

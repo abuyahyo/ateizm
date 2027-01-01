@@ -8,7 +8,7 @@
 
   const state = {
     chapters: [],
-    bookTitle: 'Ҳақиқатни излаб',
+    bookTitle: 'Атеизм',
     currentId: null,
     activeTag: null,
     searchQuery: '',
