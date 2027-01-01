@@ -210,14 +210,10 @@
       </button>
     </div>
     <div class="modal-body">
-      <p class="auth-hint">Cloudflare Worker манзили ва <code>ADMIN_CODE</code> ни киритинг. Код киритмасдан ҳам локал режимда синаб кўришингиз мумкин.</p>
-      <div class="form-group">
-        <label for="auth-worker">Cloudflare Worker URL</label>
-        <input type="url" id="auth-worker" placeholder="https://ateizm-proxy.YOUR-SUBDOMAIN.workers.dev">
-      </div>
+      <p class="auth-hint">Муҳаррир режимига кириш учун <code>ADMIN_CODE</code> ни киритинг.</p>
       <div class="form-group">
         <label for="auth-code">ADMIN_CODE</label>
-        <input type="password" id="auth-code" placeholder="Махфий код">
+        <input type="password" id="auth-code" placeholder="Махфий код" autocomplete="current-password">
       </div>
       <div class="auth-actions">
         <button type="button" class="btn btn-primary" id="btn-auth-enter">Кириш</button>

@@ -4,6 +4,7 @@
   const STORAGE_KEY_LOCAL_DATA = 'ateizm_local_chapters_v1';
   const STORAGE_KEY_PREFS = 'ateizm_prefs_v1';
   const STORAGE_KEY_AUTH = 'ateizm_auth_v1';
+  const WORKER_URL = 'https://ateizm-proxy.abu-yahyo-ismoil.workers.dev';
 
   const state = {
     chapters: [],
@@ -16,7 +17,7 @@
     fontSize: 18,
     editorMode: false,
     auth: {
-      workerUrl: '',
+      workerUrl: WORKER_URL,
       adminCode: '',
       demo: false
     }
@@ -49,7 +50,7 @@
 
     try {
       const a = JSON.parse(sessionStorage.getItem(STORAGE_KEY_AUTH) || '{}');
-      if (a.workerUrl) state.auth.workerUrl = a.workerUrl;
+      state.auth.workerUrl = WORKER_URL;
       if (a.adminCode) state.auth.adminCode = a.adminCode;
       if (a.demo) state.auth.demo = true;
     } catch (_) {}
@@ -350,7 +351,7 @@
     $('btn-editor-toggle').classList.add('active');
     $('editor-sync-status').textContent = state.auth.demo
       ? 'Локал синаб кўриш режими (GitHub га сақланмайди)'
-      : `Уланган: ${state.auth.workerUrl}`;
+      : 'GitHub билан уланган';
     renderEditorForm();
     renderTOC();
   }
@@ -515,7 +516,6 @@
 
   // AUTH MODAL
   function openAuthModal() {
-    $('auth-worker').value = state.auth.workerUrl || '';
     $('auth-code').value = state.auth.adminCode || '';
     $('auth-backdrop').hidden = false;
     $('auth-sheet').hidden = false;
@@ -593,13 +593,12 @@
     $('auth-backdrop').addEventListener('click', closeAuthModal);
 
     $('btn-auth-enter').addEventListener('click', () => {
-      const workerUrl = $('auth-worker').value.trim();
       const adminCode = $('auth-code').value.trim();
-      if (!workerUrl || !adminCode) {
-        alert('Cloudflare Worker URL ва ADMIN_CODE ни киритинг.');
+      if (!adminCode) {
+        alert('ADMIN_CODE ни киритинг.');
         return;
       }
-      state.auth = { workerUrl, adminCode, demo: false };
+      state.auth = { workerUrl: WORKER_URL, adminCode, demo: false };
       try { sessionStorage.setItem(STORAGE_KEY_AUTH, JSON.stringify(state.auth)); } catch (_) {}
       closeAuthModal();
       enterEditorMode();
